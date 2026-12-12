@@ -29,7 +29,9 @@ bash scripts/serve.sh Qwen/Qwen4-35B-A3B vllm ./models 8000
 
 ## 47 个模型清单
 
-> 参数列格式为「总参数 / 单 token 激活参数」。标 `核对` 的 HF 仓库 ID 请以官方组织页为准，不要直接照抄。
+> 参数列格式为「总参数 / 单 token 激活参数」。
+> **核对状态（2026-12-12）**：HF 仓库 ID 已通过 `hf-mirror.com/api/models` 逐条验证；已修正 Gemma 大写、`tencent/Hy4-flash`、ERNIE `-PT` 后缀、K2 Think 归 `IFM/` 等。
+> 唯一例外：**MiniMax-M4 官方 HF 暂未找到权重**（`MiniMaxAI` 组织目前只有 M3 / M3.1-Flash / M2.7）。
 
 ### 国内（31 个）
 
@@ -44,28 +46,28 @@ bash scripts/serve.sh Qwen/Qwen4-35B-A3B vllm ./models 8000
 | 智谱 | GLM-OCR | 1.3B | MIT | vLLM / llama.cpp |
 | 阿里 | Qwen4-35B-A3B | 35B / 3B | Apache 2.0 | vLLM / llama.cpp |
 | 阿里 | Qwen3.8-27B | 27B 稠密 | Apache 2.0 | vLLM / llama.cpp |
-| 阿里 | Qwen3.8-Flash-Next | 核对 | 社区许可 | vLLM |
+| 阿里 | Qwen3.8-Flash-Next | 未公开 | 社区许可 | vLLM |
 | 阿里 | Qwen3.6-35B-A3B | 36B / 3B | Apache 2.0 | vLLM / llama.cpp |
 | 阿里 | Qwen3.5-397B-A17B | 403B / 17B | Apache 2.0 | vLLM / SGLang |
 | 阿里 | Qwen3.5-27B | 27.8B 稠密 | Apache 2.0 | vLLM / llama.cpp |
 | 月之暗面 | Kimi-K2.5 | 1T / 32B | 修改版 MIT | vLLM / SGLang |
 | 月之暗面 | Kimi-K2.6 | 1T / 32B | 修改版 MIT | vLLM / SGLang |
 | 月之暗面 | Kimi-K2.7-Code | 1T / 32B | 修改版 MIT | vLLM / SGLang |
-| 月之暗面 | Kimi-K3 | 2.8T / 核对 | Kimi K3 License | vLLM / SGLang |
+| 月之暗面 | Kimi-K3 | 2.8T / 未公开 | Kimi K3 License | vLLM / SGLang |
 | MiniMax | M3 | 428B / 23B | 社区许可 | vLLM / SGLang |
-| MiniMax | M4 | 2.74T / 66B | 社区许可 | vLLM / SGLang |
+| MiniMax | M4 ⚠️ | 2.74T / 66B | 社区许可 | 官方 HF 暂无权重 |
 | 美团 | LongCat-2.0 | 1.6T / 48B | MIT | vLLM / SGLang |
 | 美团 | LongCat-2.5 | 1.6T / 48B | MIT | vLLM / SGLang |
-| 美团 | LongCat-Next | 74B Any-to-Any | 核对 | vLLM |
+| 美团 | LongCat-Next | 74B Any-to-Any | 待核对 | vLLM |
 | 腾讯 | Hy4 | 770B / 49B | Apache 2.0 | vLLM / SGLang |
 | 腾讯 | Hy4 flash | 2200B / 120B | Apache 2.0 | vLLM / SGLang |
 | 腾讯 | Hy3 | 295B / 21B | Apache 2.0 | vLLM / SGLang |
-| 腾讯 | Hy-MT2-30B-A3B | 30B / 3B | 核对 | vLLM / llama.cpp |
+| 腾讯 | Hy-MT2-30B-A3B | 30B / 3B | 待核对 | vLLM / llama.cpp |
 | 腾讯 | HunyuanOCR | 1.1B | 自定义 | vLLM / llama.cpp |
 | 百度 | ERNIE-4.5-300B-A47B | 300B / 47B | Apache 2.0 | vLLM / SGLang |
 | 百度 | ERNIE-4.5-VL-28B-A3B | 29B / 3B | Apache 2.0 | vLLM |
 | 百度 | Unlimited-OCR | 3.3B | MIT | vLLM / llama.cpp |
-| 小米 | MiMo-V2.5-Pro | 1.0T / 42B | 核对 | vLLM / SGLang |
+| 小米 | MiMo-V2.5-Pro | 1.0T / 42B | 待核对 | vLLM / SGLang |
 
 ### 国际（16 个）
 
@@ -76,17 +78,17 @@ bash scripts/serve.sh Qwen/Qwen4-35B-A3B vllm ./models 8000
 | Google | Gemma 4 E4B | ~4B | Apache 2.0 | llama.cpp / Ollama |
 | Google | Gemma 4 E2B | ~2B | Apache 2.0 | llama.cpp / Ollama |
 | Google | Gemma 4 26B-A4B | 26B / 4B | Apache 2.0 | vLLM / llama.cpp |
-| Google | DiffusionGemma | 26B / 4B 扩散 | 核对 | 专用推理栈 |
+| Google | DiffusionGemma | 26B / 4B 扩散 | 待核对 | 专用推理栈 |
 | OpenAI | gpt-oss-120b | 117B / 5.1B | Apache 2.0 | vLLM / llama.cpp / Ollama |
 | OpenAI | gpt-oss-20b | ~21B | Apache 2.0 | llama.cpp / Ollama / vLLM |
-| Mistral | Mistral-Medium-3.5 | 128B | 核对 | vLLM |
-| Mistral | Mistral-Small-4 | 119B | 核对 | vLLM |
+| Mistral | Mistral-Medium-3.5 | 128B | 待核对 | vLLM |
+| Mistral | Mistral-Small-4 | 119B | 待核对 | vLLM |
 | Mistral | Ministral-3-8B | 8B | Apache 2.0 | llama.cpp / Ollama |
 | Mistral | Devstral-2 | 123B 稠密 | 自有许可 | vLLM |
-| Mistral | Leanstral-1.5 | 119B / 6B | 核对 | vLLM |
+| Mistral | Leanstral-1.5 | 119B / 6B | 待核对 | vLLM |
 | Microsoft | Phi-4-reasoning-vision-15B | 15B | MIT | vLLM / llama.cpp |
-| NVIDIA | Nemotron Labs 小模型 | 30B / 75B | 核对 | vLLM |
-| MBZUAI | K2 Think V2 | 70B | 核对 | vLLM / SGLang |
+| NVIDIA | Nemotron Labs 30B / 75B | 30B / 75B | 待核对 | vLLM |
+| MBZUAI | K2 Think V2（IFM 组织） | 70B | 待核对 | vLLM / SGLang |
 
 ## 环境要求（摘要）
 
@@ -102,6 +104,6 @@ bash scripts/serve.sh Qwen/Qwen4-35B-A3B vllm ./models 8000
 
 ## 注意事项
 
-- 标 `核对` 的 HF 仓库 ID 未逐一验证，使用前请打开官方组织页确认
-- 模型迭代极快，参数与版本可能已更新
+- 模型迭代极快，参数与版本可能已更新；以官方模型卡为准
 - 权重体积大，建议先下载量化版验证效果
+- MiniMax-M4 的权重发布状态请以官方为准，本仓库发出时未在 HF 找到

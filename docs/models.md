@@ -5,8 +5,12 @@
 > - 下载统一用新版 `hf` CLI（旧版 `huggingface-cli download` 等价），国内先设 `HF_ENDPOINT=https://hf-mirror.com`。
 > - 启动默认给 **vLLM** 版本；要用 llama.cpp / Ollama 的，看 `docs/deployment.md` 对应章节换命令。
 > - `--tensor-parallel-size` / `--tp` 按你的卡数改，本文写的是常见参考值。
-> - **标 ⚠️ 的 HF 仓库 ID 未逐一验证**，使用前打开 huggingface.co 搜官方组织页确认，别直接照抄。
-> - 显存、并发、上下文都要按自己的机器调，命令里的数字只是示例。
+
+## 核对状态（2026-12-12，HF API 实测）
+
+- ✅ 已通过 `hf-mirror.com/api/models/<id>` 验证存在：本文件多数条目
+- ⚠️ **MiniMax-M4**：官方 `MiniMaxAI` 组织当前只有 M3 / M3.1-Flash / M2.7，未找到 M4 权重，以官方发布为准
+- 其余 ID 写错过的已按重定向/搜索修正：Gemma 用大写 `31B`、腾讯是 `Hy4-flash`、ERNIE 用 `-PT` 后缀、K2 Think 在 `IFM/` 组织下
 
 ---
 
@@ -15,7 +19,7 @@
 ### DeepSeek（MIT 许可）
 
 **DeepSeek-V4-Pro**
-- HF：`deepseek-ai/DeepSeek-V4-Pro` ⚠️ 版本后缀核对（可能带 `-Preview`）
+- HF：`deepseek-ai/DeepSeek-V4-Pro`
 - 下载：`hf download deepseek-ai/DeepSeek-V4-Pro --local-dir ~/models/DeepSeek-V4-Pro`
 - 启动：`vllm serve ~/models/DeepSeek-V4-Pro --tensor-parallel-size 8 --max-model-len 32768 --port 8000`
 - 备注：1.6T 总参 / 49B 激活，官方 FP8 权重；1M 上下文对 KV cache 要求很高。
@@ -27,7 +31,7 @@
 - 备注：284B / 13B，性价比档；量化版更适合个人。
 
 **DeepSeek-V4.1-Flash**
-- HF：`deepseek-ai/DeepSeek-V4.1-Flash` ⚠️ 核对
+- HF：`deepseek-ai/DeepSeek-V4.1-Flash`
 - 下载：`hf download deepseek-ai/DeepSeek-V4.1-Flash --local-dir ~/models/DeepSeek-V4.1-Flash`
 - 启动：`vllm serve ~/models/DeepSeek-V4.1-Flash --tensor-parallel-size 4 --max-model-len 32768 --port 8000`
 - 备注：552B 骨干，预填充与解码激活不同，看官方卡。
@@ -35,25 +39,25 @@
 ### 智谱 GLM（MIT / 自定义）
 
 **GLM-5.2**
-- HF：`zai-org/GLM-5.2` ⚠️ 核对
+- HF：`zai-org/GLM-5.2`
 - 下载：`hf download zai-org/GLM-5.2 --local-dir ~/models/GLM-5.2`
 - 启动：`vllm serve ~/models/GLM-5.2 --tensor-parallel-size 8 --max-model-len 32768 --port 8000`
 - 备注：753B / 40B，MIT；开源智能指数第一梯队。
 
 **GLM-5.1**
-- HF：`zai-org/GLM-5.1` ⚠️ 核对
+- HF：`zai-org/GLM-5.1`
 - 下载：`hf download zai-org/GLM-5.1 --local-dir ~/models/GLM-5.1`
 - 启动：`vllm serve ~/models/GLM-5.1 --tensor-parallel-size 8 --max-model-len 32768 --port 8000`
 - 备注：754B MoE。
 
 **GLM-5.3-Flash**
-- HF：`zai-org/GLM-5.3-Flash` ⚠️ 核对
+- HF：`zai-org/GLM-5.3-Flash`
 - 下载：`hf download zai-org/GLM-5.3-Flash --local-dir ~/models/GLM-5.3-Flash`
 - 启动：`vllm serve ~/models/GLM-5.3-Flash --tensor-parallel-size 4 --max-model-len 32768 --port 8000`
-- 备注：320B / 18B，MIT；偏编程/Agent。
+- 备注：320B / 18B，MIT；原生多模态，偏编程/Agent。
 
 **GLM-OCR**
-- HF：`zai-org/GLM-OCR` ⚠️ 核对
+- HF：`zai-org/GLM-OCR`
 - 下载：`hf download zai-org/GLM-OCR --local-dir ~/models/GLM-OCR`
 - 启动：`vllm serve ~/models/GLM-OCR --port 8000`
 - 备注：1.3B 小模型，OCR 专用；也可用 llama.cpp 的 GGUF 版。
@@ -73,7 +77,7 @@
 - 备注：27B 稠密，Apache 2.0；llama.cpp GGUF 版单卡/端侧都能跑。
 
 **Qwen3.8-Flash-Next**
-- HF：`Qwen/Qwen3.8-Flash-Next` ⚠️ 核对（社区许可，可能 gated）
+- HF：`Qwen/Qwen3.8-Flash-Next`
 - 下载：`hf download Qwen/Qwen3.8-Flash-Next --local-dir ~/models/Qwen3.8-Flash-Next`
 - 启动：`vllm serve ~/models/Qwen3.8-Flash-Next --tensor-parallel-size 4 --max-model-len 32768 --port 8000`
 - 备注：Qwen Community License，商用 MaaS 先读条款。
@@ -117,7 +121,7 @@
 - 备注：1T / 32B，带视觉编码器，可看 UI 截图写代码。
 
 **Kimi-K3**
-- HF：`moonshotai/Kimi-K3` ⚠️ 核对
+- HF：`moonshotai/Kimi-K3`
 - 下载：`hf download moonshotai/Kimi-K3 --local-dir ~/models/Kimi-K3`
 - 启动：`vllm serve ~/models/Kimi-K3 --tensor-parallel-size 8 --max-model-len 32768 --port 8000`
 - 备注：2.8T 总参，原生多模态 Agent；Kimi K3 License 有 MaaS 附加条件。
@@ -130,44 +134,43 @@
 - 启动：`vllm serve ~/models/MiniMax-M3 --tensor-parallel-size 8 --max-model-len 32768 --port 8000`
 - 备注：428B / 23B，原生多模态；有署名/通知/商业授权要求。
 
-**MiniMax-M4**
-- HF：`MiniMaxAI/MiniMax-M4` ⚠️ 核对（12 月新发，权重状态以官方为准）
-- 下载：`hf download MiniMaxAI/MiniMax-M4 --local-dir ~/models/MiniMax-M4`
-- 启动：`vllm serve ~/models/MiniMax-M4 --tensor-parallel-size 8 --max-model-len 32768 --port 8000`
-- 备注：2.74T / 66B，MSA2 稀疏注意力，框架适配可能要等。
+**MiniMax-M4** ⚠️
+- HF：**未找到官方权重**。`MiniMaxAI` 组织当前只有 M3 / M3.1-Flash / M2.7，没有 M4
+- 处理：等官方上传后再补；先可用 `MiniMaxAI/MiniMax-M3.1-Flash` 或 M3
+- 备注：2.74T / 66B，12-03 发布，开源状态以官方为准
 
 ### 美团 LongCat（MIT）
 
 **LongCat-2.0**
-- HF：⚠️ 核对（在 HF 搜 `LongCat`，认官方组织页）
-- 下载：`hf download <官方组织>/LongCat-2.0 --local-dir ~/models/LongCat-2.0`
+- HF：`meituan-longcat/LongCat-2.0`
+- 下载：`hf download meituan-longcat/LongCat-2.0 --local-dir ~/models/LongCat-2.0`
 - 启动：`vllm serve ~/models/LongCat-2.0 --tensor-parallel-size 8 --max-model-len 32768 --port 8000`
 - 备注：1.6T / 48B，MIT。
 
 **LongCat-2.5**
-- HF：⚠️ 核对（同上）
-- 下载：`hf download <官方组织>/LongCat-2.5 --local-dir ~/models/LongCat-2.5`
+- HF：`meituan-longcat/LongCat-2.5`
+- 下载：`hf download meituan-longcat/LongCat-2.5 --local-dir ~/models/LongCat-2.5`
 - 启动：`vllm serve ~/models/LongCat-2.5 --tensor-parallel-size 8 --max-model-len 32768 --port 8000`
-- 备注：1.6T / 48B，1M 上下文，面向长程 Agent。
+- 备注：1.6T / 48B，1M 上下文，面向长程 Agent；另有 `LongCat-2.5-W4A4` 量化版。
 
 **LongCat-Next**
-- HF：⚠️ 核对
-- 下载：`hf download <官方组织>/LongCat-Next --local-dir ~/models/LongCat-Next`
+- HF：`meituan-longcat/LongCat-Next`
+- 下载：`hf download meituan-longcat/LongCat-Next --local-dir ~/models/LongCat-Next`
 - 启动：`vllm serve ~/models/LongCat-Next --max-model-len 16384 --port 8000`
 - 备注：74B Any-to-Any。
 
 ### 腾讯混元（Apache 2.0 / 自定义）
 
 **Hy4**
-- HF：`tencent/Hy4` ⚠️ 大小写核对
+- HF：`tencent/Hy4`
 - 下载：`hf download tencent/Hy4 --local-dir ~/models/Hy4`
 - 启动：`vllm serve ~/models/Hy4 --tensor-parallel-size 8 --max-model-len 32768 --port 8000`
 - 备注：770B / 49B，1M 上下文，Apache 2.0。
 
 **Hy4 Flash**
-- HF：`tencent/Hy4-Flash` ⚠️ 核对
-- 下载：`hf download tencent/Hy4-Flash --local-dir ~/models/Hy4-Flash`
-- 启动：`vllm serve ~/models/Hy4-Flash --tensor-parallel-size 4 --max-model-len 32768 --port 8000`
+- HF：`tencent/Hy4-flash`（注意小写 f）
+- 下载：`hf download tencent/Hy4-flash --local-dir ~/models/Hy4-flash`
+- 启动：`vllm serve ~/models/Hy4-flash --tensor-parallel-size 4 --max-model-len 32768 --port 8000`
 - 备注：约 2200 亿总参 / 120 亿激活，含 Engram 参数。
 
 **Hy3**
@@ -177,13 +180,13 @@
 - 备注：295B / 21B，Apache 2.0。
 
 **Hy-MT2-30B-A3B**
-- HF：`tencent/Hy-MT2-30B-A3B` ⚠️ 核对
+- HF：`tencent/Hy-MT2-30B-A3B`
 - 下载：`hf download tencent/Hy-MT2-30B-A3B --local-dir ~/models/Hy-MT2-30B-A3B`
 - 启动：`vllm serve ~/models/Hy-MT2-30B-A3B --max-model-len 16384 --port 8000`
 - 备注：30B / 3B，翻译专用。
 
 **HunyuanOCR**
-- HF：`tencent/HunyuanOCR` ⚠️ 核对
+- HF：`tencent/HunyuanOCR`
 - 下载：`hf download tencent/HunyuanOCR --local-dir ~/models/HunyuanOCR`
 - 启动：`vllm serve ~/models/HunyuanOCR --port 8000`
 - 备注：1.1B，自定义许可。
@@ -191,30 +194,30 @@
 ### 百度 ERNIE（Apache 2.0 / MIT）
 
 **ERNIE-4.5-300B-A47B**
-- HF：`baidu/ERNIE-4.5-300B-A47B` ⚠️ 核对
-- 下载：`hf download baidu/ERNIE-4.5-300B-A47B --local-dir ~/models/ERNIE-4.5-300B-A47B`
+- HF：`baidu/ERNIE-4.5-300B-A47B-PT`（`-PT` 是可直接加载的权重；另有 `-Paddle` 版）
+- 下载：`hf download baidu/ERNIE-4.5-300B-A47B-PT --local-dir ~/models/ERNIE-4.5-300B-A47B`
 - 启动：`vllm serve ~/models/ERNIE-4.5-300B-A47B --tensor-parallel-size 8 --max-model-len 32768 --port 8000`
 - 备注：300B / 47B，Apache 2.0。
 
 **ERNIE-4.5-VL-28B-A3B**
-- HF：`baidu/ERNIE-4.5-VL-28B-A3B` ⚠️ 核对
-- 下载：`hf download baidu/ERNIE-4.5-VL-28B-A3B --local-dir ~/models/ERNIE-4.5-VL-28B-A3B`
+- HF：`baidu/ERNIE-4.5-VL-28B-A3B-PT`（另有 `-Paddle` 版）
+- 下载：`hf download baidu/ERNIE-4.5-VL-28B-A3B-PT --local-dir ~/models/ERNIE-4.5-VL-28B-A3B`
 - 启动：`vllm serve ~/models/ERNIE-4.5-VL-28B-A3B --max-model-len 16384 --port 8000`
 - 备注：29B / 3B，多模态。
 
 **Unlimited-OCR**
-- HF：⚠️ 核对（HF 搜 `Unlimited-OCR`）
-- 下载：`hf download <官方组织>/Unlimited-OCR --local-dir ~/models/Unlimited-OCR`
+- HF：`baidu/Unlimited-OCR`（另有 `Unlimited-OCR-2`）
+- 下载：`hf download baidu/Unlimited-OCR --local-dir ~/models/Unlimited-OCR`
 - 启动：`vllm serve ~/models/Unlimited-OCR --port 8000`
 - 备注：3.3B，MIT，文档解析专用。
 
 ### 小米
 
 **MiMo-V2.5-Pro**
-- HF：⚠️ 核对（HF 搜 `MiMo`，认小米官方组织）
-- 下载：`hf download <官方组织>/MiMo-V2.5-Pro --local-dir ~/models/MiMo-V2.5-Pro`
+- HF：`XiaomiMiMo/MiMo-V2.5-Pro`
+- 下载：`hf download XiaomiMiMo/MiMo-V2.5-Pro --local-dir ~/models/MiMo-V2.5-Pro`
 - 启动：`vllm serve ~/models/MiMo-V2.5-Pro --tensor-parallel-size 8 --max-model-len 32768 --port 8000`
-- 备注：1.0T / 42B，许可待核对。
+- 备注：1.0T / 42B；许可待核对。
 
 ---
 
@@ -223,40 +226,40 @@
 ### Google Gemma（Apache 2.0）
 
 **Gemma 4 31B**
-- HF：`google/gemma-4-31b-it`
-- 下载：`hf download google/gemma-4-31b-it --local-dir ~/models/gemma-4-31b-it`
-- 启动：`vllm serve ~/models/gemma-4-31b-it --max-model-len 32768 --port 8000`
+- HF：`google/gemma-4-31B-it`（大写 B）
+- 下载：`hf download google/gemma-4-31B-it --local-dir ~/models/gemma-4-31B-it`
+- 启动：`vllm serve ~/models/gemma-4-31B-it --max-model-len 32768 --port 8000`
 - 备注：31B，图文输入；单卡量化可跑。
 
 **Gemma 4 12B**
-- HF：`google/gemma-4-12b-it`
-- 下载：`hf download google/gemma-4-12b-it --local-dir ~/models/gemma-4-12b-it`
-- 启动：`llama-server -m ~/models/gemma-4-12b-it/Q4_K_M.gguf -c 16384 -ngl 99 --port 8080`
+- HF：`google/gemma-4-12B-it`
+- 下载：`hf download google/gemma-4-12B-it --local-dir ~/models/gemma-4-12B-it`
+- 启动：`llama-server -m ~/models/gemma-4-12B-it/Q4_K_M.gguf -c 16384 -ngl 99 --port 8080`
 - 备注：支持音频输入；端侧友好。
 
 **Gemma 4 E4B**
-- HF：`google/gemma-4-e4b-it` ⚠️ 核对
-- 下载：`hf download google/gemma-4-e4b-it --local-dir ~/models/gemma-4-e4b-it`
+- HF：`google/gemma-4-E4B-it`
+- 下载：`hf download google/gemma-4-E4B-it --local-dir ~/models/gemma-4-E4B-it`
 - 启动：`ollama run gemma4:e4b`
 - 备注：约 4B，端侧/笔记本。
 
 **Gemma 4 E2B**
-- HF：`google/gemma-4-e2b-it` ⚠️ 核对
-- 下载：`hf download google/gemma-4-e2b-it --local-dir ~/models/gemma-4-e2b-it`
+- HF：`google/gemma-4-E2B-it`
+- 下载：`hf download google/gemma-4-E2B-it --local-dir ~/models/gemma-4-E2B-it`
 - 启动：`ollama run gemma4:e2b`
 - 备注：约 2B，手机/边缘设备。
 
 **Gemma 4 26B-A4B**
-- HF：`google/gemma-4-26b-a4b-it` ⚠️ 核对
-- 下载：`hf download google/gemma-4-26b-a4b-it --local-dir ~/models/gemma-4-26b-a4b-it`
-- 启动：`vllm serve ~/models/gemma-4-26b-a4b-it --max-model-len 32768 --port 8000`
+- HF：`google/gemma-4-26B-A4B-it`
+- 下载：`hf download google/gemma-4-26B-A4B-it --local-dir ~/models/gemma-4-26B-A4B-it`
+- 启动：`vllm serve ~/models/gemma-4-26B-A4B-it --max-model-len 32768 --port 8000`
 - 备注：26B / 4B MoE。
 
 **DiffusionGemma**
-- HF：⚠️ 核对
-- 下载：以官方模型卡为准
+- HF：`google/diffusiongemma-26B-A4B-it`（注意全小写前缀）
+- 下载：`hf download google/diffusiongemma-26B-A4B-it --local-dir ~/models/diffusiongemma`
 - 启动：扩散语言模型需要专用推理栈，通用框架不一定支持
-- 备注：尝鲜向，不建议新手上手。
+- 备注：尝鲜向；社区有 GGUF（unsloth 等），不建议新手上手。
 
 ### OpenAI gpt-oss（Apache 2.0）
 
@@ -275,31 +278,31 @@
 ### Mistral（Apache 2.0 / 自有许可）
 
 **Mistral-Medium-3.5**
-- HF：`mistralai/Mistral-Medium-3.5` ⚠️ 核对
-- 下载：`hf download mistralai/Mistral-Medium-3.5 --local-dir ~/models/Mistral-Medium-3.5`
+- HF：`mistralai/Mistral-Medium-3.5-128B`
+- 下载：`hf download mistralai/Mistral-Medium-3.5-128B --local-dir ~/models/Mistral-Medium-3.5`
 - 启动：`vllm serve ~/models/Mistral-Medium-3.5 --tensor-parallel-size 4 --max-model-len 32768 --port 8000`
 - 备注：128B，256k 上下文。
 
 **Mistral-Small-4**
-- HF：`mistralai/Mistral-Small-4` ⚠️ 核对（可能带日期后缀）
-- 下载：`hf download mistralai/Mistral-Small-4 --local-dir ~/models/Mistral-Small-4`
+- HF：`mistralai/Mistral-Small-4-119B-2603`
+- 下载：`hf download mistralai/Mistral-Small-4-119B-2603 --local-dir ~/models/Mistral-Small-4`
 - 启动：`vllm serve ~/models/Mistral-Small-4 --max-model-len 32768 --port 8000`
 - 备注：119B，图文、函数调用。
 
 **Ministral-3-8B**
-- HF：`mistralai/Ministral-3-8B` ⚠️ 核对
-- 下载：`hf download mistralai/Ministral-3-8B --local-dir ~/models/Ministral-3-8B`
+- HF：`mistralai/Ministral-3-8B-Instruct-2512`（另有 3B / 14B）
+- 下载：`hf download mistralai/Ministral-3-8B-Instruct-2512 --local-dir ~/models/Ministral-3-8B`
 - 启动：`ollama run ministral3:8b`（以 library 页为准）
-- 备注：8B，Apache 2.0，端侧。
+- 备注：8B，Apache 2.0，端侧；有 GGUF 官方版。
 
 **Devstral-2**
-- HF：`mistralai/Devstral-2` ⚠️ 核对（可能带尺寸后缀）
-- 下载：`hf download mistralai/Devstral-2 --local-dir ~/models/Devstral-2`
+- HF：`mistralai/Devstral-2-123B-Instruct-2512`（小尺寸另有 `Devstral-Small-2-24B-Instruct-2512`）
+- 下载：`hf download mistralai/Devstral-2-123B-Instruct-2512 --local-dir ~/models/Devstral-2`
 - 启动：`vllm serve ~/models/Devstral-2 --tensor-parallel-size 4 --max-model-len 32768 --port 8000`
 - 备注：123B 稠密，代码专用，Mistral 自有许可。
 
 **Leanstral-1.5-119B-A6B**
-- HF：`mistralai/Leanstral-1.5-119B-A6B` ⚠️ 核对
+- HF：`mistralai/Leanstral-1.5-119B-A6B`
 - 下载：`hf download mistralai/Leanstral-1.5-119B-A6B --local-dir ~/models/Leanstral-1.5`
 - 启动：`vllm serve ~/models/Leanstral-1.5 --tensor-parallel-size 4 --max-model-len 32768 --port 8000`
 - 备注：119B / 6B MoE，Lean 形式化。
@@ -307,7 +310,7 @@
 ### Microsoft Phi（MIT）
 
 **Phi-4-reasoning-vision-15B**
-- HF：`microsoft/Phi-4-reasoning-vision-15B` ⚠️ 核对
+- HF：`microsoft/Phi-4-reasoning-vision-15B`
 - 下载：`hf download microsoft/Phi-4-reasoning-vision-15B --local-dir ~/models/Phi-4-vision`
 - 启动：`vllm serve ~/models/Phi-4-vision --max-model-len 16384 --port 8000`
 - 备注：15B，MIT，端侧/小卡。
@@ -315,16 +318,16 @@
 ### NVIDIA
 
 **Nemotron Labs 小模型**
-- HF：⚠️ 核对（HF 搜 `Nemotron-Labs`，认 NVIDIA 官方组织）
-- 下载：`hf download <官方组织>/Nemotron-Labs-<尺寸> --local-dir ~/models/Nemotron-Labs`
-- 启动：`vllm serve ~/models/Nemotron-Labs --max-model-len 16384 --port 8000`
-- 备注：30B/75B 档；Nemotron 3 Ultra 权重未公开，不在本清单。
+- HF：`nvidia/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16`（75B 档：`nvidia/NVIDIA-Nemotron-Labs-3-Puzzle-75B-A9B-BF16`）
+- 下载：`hf download nvidia/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16 --local-dir ~/models/Nemotron-Labs-30B`
+- 启动：`vllm serve ~/models/Nemotron-Labs-30B --max-model-len 16384 --port 8000`
+- 备注：Nemotron 3 Ultra 权重未公开，不在本清单。
 
-### MBZUAI
+### K2 Think
 
 **K2 Think V2**
-- HF：⚠️ 核对（HF 搜 `K2-Think`）
-- 下载：`hf download <官方组织>/K2-Think-V2 --local-dir ~/models/K2-Think-V2`
+- HF：`IFM/K2-Think-V2`（MBZUAI 团队的模型发布在 IFM 组织下，`mbzuai/` 下没有）
+- 下载：`hf download IFM/K2-Think-V2 --local-dir ~/models/K2-Think-V2`
 - 启动：`vllm serve ~/models/K2-Think-V2 --max-model-len 16384 --port 8000`
 - 备注：70B 推理模型，许可待核对。
 
